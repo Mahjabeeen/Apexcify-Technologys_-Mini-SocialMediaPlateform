@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Media Platform</title>
+  <meta name="description" content="Social Media Platform — Connect, share, and discover with people who matter.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>⬡</text></svg>">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<!-- Top accent line -->
+<div class="top-accent-line"></div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<!-- ═══════════════════════════════════════════════
+     FLOATING THEME TOGGLE (visible on auth + app)
+════════════════════════════════════════════════ -->
+<button class="floating-theme-btn" onclick="toggleTheme()" id="floating-theme-btn" title="Toggle theme">
+  <span id="floating-theme-icon">🌙</span>
+  <span id="floating-theme-label">Dark</span>
+  <div class="toggle-track" id="toggle-track">
+    <div class="toggle-thumb"></div>
+  </div>
+</button>
+
+<!-- ═══════════════════════════════════════════════
+     AUTH SCREEN
+════════════════════════════════════════════════ -->
+<div id="auth-screen">
+  <div class="auth-layout">
+
+    <!-- Hero Left Panel -->
+    <div class="auth-hero">
+      <div class="auth-brand">
+        <div class="auth-logo">Social<span>Hub</span></div>
+        <div class="auth-tagline">Your Digital Community</div>
+      </div>
+      <div class="auth-features">
+        <div class="auth-feature">
+          <div class="auth-feature-icon">👥</div>
+          <div class="auth-feature-text">
+            <strong>Build your community</strong>
+            Follow people, grow your network
+          </div>
+        </div>
+        <div class="auth-feature">
+          <div class="auth-feature-icon">💬</div>
+          <div class="auth-feature-text">
+            <strong>Share your thoughts</strong>
+            Post, comment, and engage in real conversations
+          </div>
+        </div>
+        <div class="auth-feature">
+          <div class="auth-feature-icon">🔍</div>
+          <div class="auth-feature-text">
+            <strong>Discover content</strong>
+            Explore posts and people that inspire you
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form Right Panel -->
+    <div class="auth-form-panel">
+      <div class="auth-form-title" id="auth-form-title">Welcome back</div>
+      <div class="auth-form-sub" id="auth-form-sub">Sign in to your account</div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login" onclick="switchAuthTab('login')">Sign In</button>
+        <button class="auth-tab" data-tab="register" onclick="switchAuthTab('register')">Create Account</button>
+      </div>
+
+      <!-- Login Form -->
+      <div id="login-form">
+        <div class="form-error" id="login-error"></div>
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <input type="text" class="form-input" id="login-username" placeholder="your_username" autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" id="login-password" placeholder="••••••••" autocomplete="current-password">
+        </div>
+        <button class="btn btn-amber" onclick="handleLogin()">Sign In →</button>
+        <div style="text-align:center;margin-top:18px;font-size:.78rem;color:var(--text-3)">
+          Demo: <strong style="color:var(--text-2)">aryan_dev</strong> &nbsp;/&nbsp; password: <strong style="color:var(--text-2)">pass123</strong>
+        </div>
+      </div>
+
+      <!-- Register Form -->
+      <div id="reg-form" style="display:none">
+        <div class="form-error" id="reg-error"></div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" id="reg-name" placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Username</label>
+            <input type="text" class="form-input" id="reg-username" placeholder="username">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" id="reg-email" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" id="reg-password" placeholder="At least 6 characters">
+        </div>
+        <button class="btn btn-amber" onclick="handleRegister()">Create Account →</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     MAIN APP
+════════════════════════════════════════════════ -->
+<div id="app">
+
+  <!-- ── Sidebar ───────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo-wrap">
+      <div class="sidebar-logo">Social<span>Hub</span></div>
+      <div class="sidebar-logo-sub">Social Media Platform</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-item active" id="nav-feed" onclick="showPage('feed')">
+        <span class="nav-icon">🏠</span><span>Home</span>
+      </div>
+      <div class="nav-item" id="nav-explore" onclick="showPage('explore')">
+        <span class="nav-icon">🔍</span><span>Explore</span>
+      </div>
+      <div class="nav-item" id="nav-notifications" onclick="showPage('notifications')">
+        <span class="nav-icon">🔔</span><span>Notifications</span>
+        <span class="nav-badge" id="notif-badge">3</span>
+      </div>
+      <div class="nav-item" id="nav-profile" onclick="showPage('profile')">
+        <span class="nav-icon">👤</span><span>Profile</span>
+      </div>
+
+      <div class="sidebar-divider"></div>
+
+      <!-- Theme Toggle -->
+      <button class="theme-toggle" onclick="toggleTheme()" id="theme-toggle-btn">
+        <span class="nav-icon" id="theme-icon">🌙</span>
+        <span id="theme-label">Dark Mode</span>
+        <div class="toggle-track" id="toggle-track">
+          <div class="toggle-thumb"></div>
+        </div>
+      </button>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="nav-item" onclick="handleLogout()">
+        <span class="nav-icon">🚪</span><span>Sign Out</span>
+      </div>
+    </nav>
+
+    <div class="sidebar-user" onclick="showPage('profile')">
+      <div class="sidebar-avatar av-amber" id="sb-avatar">?</div>
+      <div class="sidebar-user-info">
+        <div class="sidebar-user-name" id="sb-name">—</div>
+        <div class="sidebar-user-handle" id="sb-handle">@—</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── Main Wrapper ───────────────────────────── -->
+  <div class="main-wrap">
+
+    <!-- Feed Column -->
+    <main class="feed-col">
+
+      <!-- HOME FEED -->
+      <div class="page active" id="page-feed">
+        <div class="section-header">
+          <div class="section-title">Home</div>
+        </div>
+
+        <!-- Create Post -->
+        <div class="create-post">
+          <div class="create-post-top">
+            <div class="post-avatar-sm av-amber" id="create-avatar">?</div>
+            <textarea
+              class="post-textarea"
+              id="post-input"
+              placeholder="What's on your mind?"
+              rows="3"
+              oninput="handlePostInput()"
+              onkeydown="if(event.ctrlKey && event.key==='Enter') createPost()"
+            ></textarea>
+          </div>
+          <div class="create-post-footer">
+            <div class="post-tools">
+              <button class="tool-btn" onclick="insertTag()">🏷 Tag</button>
+              <button class="tool-btn" onclick="showToast('Image upload coming soon 📷')">📷 Photo</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px">
+              <span class="char-counter" id="char-counter">0/600</span>
+              <button class="btn-post" onclick="createPost()">Post</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="feed-posts"></div>
+      </div>
+
+      <!-- EXPLORE -->
+      <div class="page" id="page-explore">
+        <div class="section-header">
+          <div class="section-title">Explore</div>
+        </div>
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" class="search-input" id="explore-search" placeholder="Search users, posts, #tags…" oninput="handleSearch(this.value)">
+        </div>
+        <div id="explore-results"></div>
+      </div>
+
+      <!-- NOTIFICATIONS -->
+      <div class="page" id="page-notifications">
+        <div class="section-header">
+          <div class="section-title">Notifications</div>
+        </div>
+        <div id="notif-list"></div>
+      </div>
+
+      <!-- PROFILE (own) -->
+      <div class="page" id="page-profile">
+        <div style="margin-bottom:16px">
+          <!-- Cover with upload button -->
+          <div class="profile-cover" id="profile-cover-el">
+            <div class="profile-cover-pattern" id="profile-cover-pattern"></div>
+            <button class="cover-upload-btn" onclick="document.getElementById('cover-file-input').click()" title="Change cover photo">
+              📷 Change Cover
+            </button>
+            <input type="file" id="cover-file-input" accept="image/*" style="display:none" onchange="handleCoverUpload(event)">
+          </div>
+
+          <div class="profile-card">
+            <div class="profile-top-row">
+              <!-- Avatar with camera overlay -->
+              <div class="avatar-upload-wrap">
+                <div class="profile-avatar-lg av-amber" id="profile-avatar">?</div>
+                <button class="avatar-cam-btn" onclick="document.getElementById('avatar-file-input').click()" title="Change profile photo">📷</button>
+                <input type="file" id="avatar-file-input" accept="image/*" style="display:none" onchange="handleAvatarUpload(event)">
+              </div>
+              <button class="btn-edit" onclick="openEditModal()">✏️ Edit Profile</button>
+            </div>
+            <div class="profile-name" id="profile-name">—</div>
+            <div class="profile-handle" id="profile-handle">@—</div>
+            <div class="profile-bio" id="profile-bio">Loading…</div>
+            <div class="profile-stats">
+              <div class="stat-item">
+                <div class="stat-num" id="stat-posts">0</div>
+                <div class="stat-label">Posts</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-num" id="stat-followers">0</div>
+                <div class="stat-label">Followers</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-num" id="stat-following">0</div>
+                <div class="stat-label">Following</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="profile-posts"></div>
+      </div>
+
+      <!-- USER VIEW (other user's profile) -->
+      <div class="page" id="page-user"></div>
+
+    </main>
+
+    <!-- Right Column Widgets -->
+    <aside class="right-col">
+      <div class="widget">
+        <div class="widget-header">Who to Follow</div>
+        <div class="widget-body" id="suggestions-list"></div>
+      </div>
+      <div class="widget">
+        <div class="widget-header">Trending Now</div>
+        <div id="trending-list"></div>
+      </div>
+      <div style="font-size:.72rem;color:var(--text-3);padding:0 4px;line-height:1.7">
+        Keyboard shortcuts: <strong>H</strong> Home · <strong>E</strong> Explore · <strong>N</strong> Notifications · <strong>P</strong> Profile
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<!-- Edit Profile Modal -->
+<div class="modal-overlay" id="edit-modal">
+  <div class="modal" style="max-width:480px">
+    <button class="modal-close" onclick="closeEditModal()">✕</button>
+    <div class="modal-title">Edit Profile</div>
+
+    <!-- Avatar preview inside modal -->
+    <div class="modal-avatar-section">
+      <div class="modal-avatar-preview" id="modal-avatar-preview">?</div>
+      <button class="modal-upload-btn" onclick="document.getElementById('avatar-file-input').click()">
+        📷 Change Photo
+      </button>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Display Name</label>
+      <input type="text" class="form-input" id="edit-name" placeholder="Your full name" maxlength="60">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Bio</label>
+      <textarea class="form-input" id="edit-bio" placeholder="Tell the world about yourself…" maxlength="200" rows="3" style="resize:none;line-height:1.5"></textarea>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-amber" onclick="saveProfile()" style="flex:1">Save Changes</button>
+      <button class="btn" onclick="closeEditModal()" style="flex:0 0 auto;padding:12px 20px;background:none;border:1.5px solid var(--border-2);border-radius:var(--radius-sm);color:var(--text-2);cursor:pointer;font-family:Satoshi;font-weight:600">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/app.js" type="module"></script>
+<script>
+window.toggleComments = function(postId) {
+  const el = document.getElementById('comments-' + postId);
+
+  if (!el) {
+    alert("NOT FOUND");
+    return;
+  }
+
+  el.style.display = el.style.display === 'block' ? 'none' : 'block';
+};
+
+window.searchFromTrend = function(tag) {
+  alert("Clicked: " + tag);
+};
+</script>
+</body>
+</html>
